@@ -7,14 +7,12 @@ class World:
     def step(self):
         rate = self.protocol.interest_rate()
         util = self.protocol.utilization()
-        liquidation_risk = 0.0
-        if util > 0.85:
-            liquidation_risk = (util - 0.85) * 5
         for b in self.borrowers:
+            health_risk = max(0, 1.2 - b.health)
             obs = {
                 "rate": rate,
                 "utilization": util,
-                "liquidation_risk": liquidation_risk,
+                "health_risk": health_risk,
             }
 
             action = b.decide(obs)
@@ -37,6 +35,9 @@ class World:
                 b.age = 0
 
             if b.principal > 0:
+                b.health = b.collateral / b.principal
                 b.age += 1
+            else:
+                b.health = float('inf')
 
         self.day += 1
