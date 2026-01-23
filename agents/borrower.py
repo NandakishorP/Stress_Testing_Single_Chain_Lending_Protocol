@@ -8,24 +8,33 @@ class Borrower:
         self.tolerance = random.uniform(0.10, 0.45)
         self.borrow_step = random.uniform(500, 1000)
         self.collateral = random.uniform(2_000, 10_000)
+        self.risk_appetite = random.uniform(0,1)
+        self.target_health = 1.0 + random.uniform(0.05, 0.4)
     def decide(self, obs):
         """
         obs = {
             "rate": float,
             "utilization": float.
-            "health_risk": float,
+            "health": float,
+
         }
         """
         action = {"borrow": 0.0, "repay": 0.0}
 
-        # Borrow decision
         if obs["rate"] < self.tolerance:
             action["borrow"] = self.borrow_step
 
-        # Repay decision (temporary naive rule)
         if self.principal > 0:
-            interest_cost = obs["rate"] * self.principal
-            health_risk = obs["health_risk"] * self.principal
-            if health_risk > interest_cost:
-                action["repay"] = self.principal * 0.3
+            health = obs["health"]
+            rate = obs["rate"]
+
+            interest_cost = rate * self.principal                                   
+            liquidation_penalty = 0.3 * self.principal
+            expected_liquidation_cost = max(0, 1.0 - health) * liquidation_penalty
+
+            if health < self.target_health:
+                if expected_liquidation_cost > interest_cost * (1 + self.risk_appetite):
+                    action["repay"] = self.principal * 0.15
+                else:
+                    action["repay"] = 0.0
         return action

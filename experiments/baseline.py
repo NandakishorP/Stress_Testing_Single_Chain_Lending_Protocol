@@ -1,16 +1,23 @@
+import csv
 from protocol.protocol import Protocol
 from agents.borrower import Borrower
+from agents.liquidator import Liquidator
 from env.world import World
 
 def run():
     protocol = Protocol()
     borrowers = [Borrower() for _ in range(1000)]
-    world = World(protocol, borrowers)
+    liquidator = [Liquidator() for _ in range(10)]
+    world = World(protocol, borrowers, liquidator)
 
-    for _ in range(365):
-        world.step()
-        print(
-            world.day,
-            round(protocol.utilization(), 3),
-            round(protocol.interest_rate(), 3),
-        )
+    with open("run_baseline.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["day", "utilization", "interest_rate"])
+
+        for _ in range(365):
+            world.step()
+            writer.writerow([
+                world.day,
+                round(protocol.utilization(), 3),
+                round(protocol.interest_rate(), 3),
+            ])

@@ -11,3 +11,14 @@ but when its hard capped to 1000 instead of 5000, it took 17 days to reach there
 without time based penalitites rational borrowing exhausts liquidity
 
 a utilzation based liquidation risk with no personal downside is meaningless
+with a personal downside the users pay just enough to stay safe in the system but utilizing the maximum safe amount possible to borrow, this benifits the borrowers to avoid the liquidation risk and still play with the constrains of the system
+
+so the equilibrim is the highest utilization that avoids forced loss.
+
+next-step:
+
+right now liquidation is a threat but its not happening, so adding a liquidation agent that acts to solve this.
+
+after implementing the liquidation agents now utilization function between the 0.3 and 0.45 than the stabilization arund 0.5, 
+liquidators stabilize solvancy but destabilizes utilization
+this is why protocols tries to smooth liquidations and use partial close factors

@@ -1,18 +1,17 @@
 class World:
-    def __init__(self, protocol, borrowers):
+    def __init__(self, protocol, borrowers,liquidators):
         self.protocol = protocol
         self.borrowers = borrowers
         self.day = 0
-
+        self.liquidators =  liquidators 
     def step(self):
         rate = self.protocol.interest_rate()
         util = self.protocol.utilization()
         for b in self.borrowers:
-            health_risk = max(0, 1.2 - b.health)
             obs = {
                 "rate": rate,
                 "utilization": util,
-                "health_risk": health_risk,
+                "health": b.health,
             }
 
             action = b.decide(obs)
@@ -40,4 +39,9 @@ class World:
             else:
                 b.health = float('inf')
 
+            for l in self.liquidators:
+                if l.decide(b, obs):
+                    seized = b.principal * 0.5
+                    b.principal -= seized
+                    self.protocol.total_borrowed -= seized
         self.day += 1
