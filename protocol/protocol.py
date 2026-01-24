@@ -10,6 +10,8 @@ class Protocol:
         self.max_borrow_per_user = 50_000
         self.liquidation_penalty = 0.30
         self.min_repay_rate = 0.002
+        self.bad_debt = 0.0
+        self.liquidation_volume = 0.0
 
     def utilization(self):
         return self.total_borrowed / self.total_supply

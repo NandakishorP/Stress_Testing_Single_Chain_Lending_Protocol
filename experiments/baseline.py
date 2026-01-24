@@ -13,7 +13,7 @@ def run():
 
     world = World(protocol, borrowers, liquidators, oracle)
 
-    with open("run_oracle_stress.csv", "w", newline="") as f:
+    with open("run_liquidaor_constrains.csv", "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["day", "utilization", "interest_rate", "price", "divergence"])
 
@@ -26,4 +26,6 @@ def run():
                 round(oracle.reported_price, 3),
                 round(oracle.divergence(), 3),
             ])
+
+    print("bad debt", protocol.bad_debt)
 

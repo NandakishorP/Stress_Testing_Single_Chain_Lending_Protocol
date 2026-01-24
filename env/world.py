@@ -1,3 +1,5 @@
+import random
+
 class World:
     def __init__(self, protocol, borrowers, liquidators, oracle):
         self.protocol = protocol
@@ -7,6 +9,8 @@ class World:
         self.day = 0
 
     def step(self):
+        for l in self.liquidators:
+            l.reset_day()
         self.oracle.step()
 
         price = self.oracle.reported_price
@@ -64,19 +68,28 @@ class World:
                 b.health = float("inf")
 
             # ---- Liquidation ----
+            # ---- Liquidation ----
             if b.health < 1.0:
+                random.shuffle(self.liquidators)
+                liquidated = False
+
                 for l in self.liquidators:
-                    if l.decide(b):
-                        close_factor = 0.5
-                        repayable = b.principal * close_factor
-                        seized = repayable * self.protocol.liquidation_penalty
-                        seized = min(seized, b.principal)
+                    if l.can_liquidate(b, obs):
+                        repaid = l.liquidate(b, self.protocol)
+                        if repaid > 0:
+                            liquidated = True
+                            break
 
-                        b.principal -= seized
-                        self.protocol.total_borrowed -= seized
-                        break
+                if not liquidated:
+                    self.protocol.bad_debt += b.principal
+                    self.protocol.total_borrowed -= b.principal
+                    b.principal = 0
 
+            # ---- Recompute health after liquidation ----
             if b.principal > 0:
+                b.health = (b.collateral * price) / b.principal
                 b.age += 1
+            else:
+                b.health = float("inf")
 
         self.day += 1
