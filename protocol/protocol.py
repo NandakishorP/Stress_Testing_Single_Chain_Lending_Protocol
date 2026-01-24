@@ -6,7 +6,7 @@ class Protocol:
         self.kink = 0.8
         self.base_rate = 0.02
         self.max_rate = 0.20
-
+        self.liquidation_penalty = 0.3
         self.max_borrow_per_user = 50_000
 
     def utilization(self):

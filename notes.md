@@ -22,3 +22,10 @@ right now liquidation is a threat but its not happening, so adding a liquidation
 after implementing the liquidation agents now utilization function between the 0.3 and 0.45 than the stabilization arund 0.5, 
 liquidators stabilize solvancy but destabilizes utilization
 this is why protocols tries to smooth liquidations and use partial close factors
+
+next-step: implementing liquidation penality
+
+findings:
+1.liquidation only changes how the risk is resolved, it don't change the risk borrower want to take, higher liquidatino penalty makes the borrower more conservative.
+
+the band of utilization is mainly dicated by the user behaviour and the aggresivness of the market

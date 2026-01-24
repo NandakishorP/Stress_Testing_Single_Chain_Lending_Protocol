@@ -16,7 +16,7 @@ class Borrower:
             "rate": float,
             "utilization": float.
             "health": float,
-
+            "liquidation_penalty": float,
         }
         """
         action = {"borrow": 0.0, "repay": 0.0}
@@ -28,9 +28,10 @@ class Borrower:
             health = obs["health"]
             rate = obs["rate"]
 
-            interest_cost = rate * self.principal                                   
-            liquidation_penalty = 0.3 * self.principal
-            expected_liquidation_cost = max(0, 1.0 - health) * liquidation_penalty
+            interest_cost = rate * self.principal      
+            penalty = obs["liquidation_penalty"]                             
+            liquidation_penalty_user = penalty * self.principal
+            expected_liquidation_cost = max(0, 1.0 - health) * liquidation_penalty_user
 
             if health < self.target_health:
                 if expected_liquidation_cost > interest_cost * (1 + self.risk_appetite):

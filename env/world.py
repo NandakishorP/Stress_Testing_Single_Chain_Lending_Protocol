@@ -12,6 +12,7 @@ class World:
                 "rate": rate,
                 "utilization": util,
                 "health": b.health,
+                "liquidation_penalty": self.protocol.liquidation_penalty,
             }
 
             action = b.decide(obs)
@@ -41,7 +42,8 @@ class World:
 
             for l in self.liquidators:
                 if l.decide(b, obs):
-                    seized = b.principal * 0.5
+                    penalty = self.protocol.liquidation_penalty
+                    seized = b.principal * penalty
                     b.principal -= seized
                     self.protocol.total_borrowed -= seized
         self.day += 1

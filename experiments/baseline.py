@@ -10,7 +10,7 @@ def run():
     liquidator = [Liquidator() for _ in range(10)]
     world = World(protocol, borrowers, liquidator)
 
-    with open("run_baseline.csv", "w", newline="") as f:
+    with open("run_baseline_v1_liq_penality_70.csv", "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["day", "utilization", "interest_rate"])
 
