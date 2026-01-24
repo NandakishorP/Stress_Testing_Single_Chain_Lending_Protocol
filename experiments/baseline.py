@@ -2,17 +2,20 @@ import csv
 from protocol.protocol import Protocol
 from agents.borrower import Borrower
 from agents.liquidator import Liquidator
+from oracle.oracle import Oracle
 from env.world import World
 
 def run():
     protocol = Protocol()
     borrowers = [Borrower() for _ in range(1000)]
-    liquidator = [Liquidator() for _ in range(10)]
-    world = World(protocol, borrowers, liquidator)
+    liquidators = [Liquidator() for _ in range(10)]
+    oracle = Oracle()
 
-    with open("run_baseline_v1_liq_penality_70.csv", "w", newline="") as f:
+    world = World(protocol, borrowers, liquidators, oracle)
+
+    with open("run_oracle_stress.csv", "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["day", "utilization", "interest_rate"])
+        writer.writerow(["day", "utilization", "interest_rate", "price", "divergence"])
 
         for _ in range(365):
             world.step()
@@ -20,4 +23,7 @@ def run():
                 world.day,
                 round(protocol.utilization(), 3),
                 round(protocol.interest_rate(), 3),
+                round(oracle.reported_price, 3),
+                round(oracle.divergence(), 3),
             ])
+

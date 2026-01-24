@@ -29,3 +29,13 @@ findings:
 1.liquidation only changes how the risk is resolved, it don't change the risk borrower want to take, higher liquidatino penalty makes the borrower more conservative.
 
 the band of utilization is mainly dicated by the user behaviour and the aggresivness of the market
+
+next-step: implement time based minimum repayment.
+
+findings:
+
+1.time based repaymet converts discrete punishment to continious friction.
+
+2. minimum repayment doesnot increase the utilization band, it remove infinite stalling and reduce regime switching
+
+3. volatility and max utilization dropped a bit but average and minimum utilization barely moved
